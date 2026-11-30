@@ -30,7 +30,7 @@
     "symfony/config": "8.1.*",
     "symfony/framework-bundle": "8.1.*",
     "symfony/runtime": "8.1.*",
-    "symfony/clock": "8.1.*",
+    "symfony/clock": "8.2.*",
     "symfony/uid": "8.1.*",
     "doctrine/orm": "3.7.*",
     "doctrine/doctrine-bundle": "3.3.*"

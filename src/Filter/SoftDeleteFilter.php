@@ -50,12 +50,22 @@ class SoftDeleteFilter extends SQLFilter
     public function disableForEntity(string $class): void
     {
         $this->disabled[$class] = true;
+        $this->syncState();
     }
 
     /** @param class-string $class */
     public function enableForEntity(string $class): void
     {
         unset($this->disabled[$class]);
+        $this->syncState();
+    }
+
+    /** The disabled set must be part of the filter state (SQLFilter::__toString), or the DQL/SQL caches are shared between states. */
+    private function syncState(): void
+    {
+        $classes = \array_keys($this->disabled);
+        \sort($classes);
+        $this->setParameterList('disabled', $classes);
     }
 
     public function clearCache(): void

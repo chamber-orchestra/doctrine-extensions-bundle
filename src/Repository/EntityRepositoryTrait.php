@@ -80,7 +80,7 @@ trait EntityRepositoryTrait
             $qb->addOrderBy($alias.'.'.$key, $value);
         }
 
-        return \array_column($qb->getQuery()->getArrayResult(), $field);
+        return \array_values($qb->getQuery()->getSingleColumnResult());
     }
 
     private static function assertValidFieldName(string $field): void

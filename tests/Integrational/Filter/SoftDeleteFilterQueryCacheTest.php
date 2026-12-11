@@ -72,7 +72,7 @@ final class SoftDeleteFilterQueryCacheTest extends TestCase
     {
         $config = ORMSetup::createAttributeMetadataConfig([__FILE__]);
         $config->enableNativeLazyObjects(true);
-        $config->setNamingStrategy(new \Doctrine\ORM\Mapping\UnderscoreNamingStrategy());
+        $config->setNamingStrategy(new ORM\UnderscoreNamingStrategy());
         $config->setQueryCache($this->queryCache);
         $config->addFilter('soft_delete', SoftDeleteFilter::class);
 

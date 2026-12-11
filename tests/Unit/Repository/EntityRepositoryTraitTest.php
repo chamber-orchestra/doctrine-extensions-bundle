@@ -159,8 +159,8 @@ final class EntityRepositoryTraitTest extends TestCase
     public function testIndexByBuildsQueryAndReturnsIds(): void
     {
         $qb = new FakeQueryBuilder([
-            ['id' => 1],
-            ['id' => 2],
+            1,
+            2,
         ]);
 
         $repo = new class($qb) {
@@ -187,8 +187,8 @@ final class EntityRepositoryTraitTest extends TestCase
     public function testIndexByWithCustomField(): void
     {
         $qb = new FakeQueryBuilder([
-            ['uuid' => 'a'],
-            ['uuid' => 'b'],
+            'a',
+            'b',
         ]);
 
         $repo = new class($qb) {
@@ -327,7 +327,7 @@ final class FakeQuery
     {
     }
 
-    public function getArrayResult(): array
+    public function getSingleColumnResult(): array
     {
         return $this->rows;
     }

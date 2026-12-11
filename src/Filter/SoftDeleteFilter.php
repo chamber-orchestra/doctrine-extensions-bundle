@@ -20,7 +20,7 @@ class SoftDeleteFilter extends SQLFilter
     private const string DELETED_DATETIME = 'deletedDatetime';
 
     /** @var array<class-string, bool> */
-    protected array $disabled = [];
+    private array $disabled = [];
 
     /** @var array<class-string, bool> */
     private array $softDeleteCache = [];

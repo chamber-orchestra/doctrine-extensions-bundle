@@ -177,4 +177,10 @@ final class SoftDeleteFilterTest extends TestCase
         // Verify the filter still works correctly after cache clear
         self::assertSame('', $filter->addFilterConstraint($metadata, 't'));
     }
+
+    public function testDisabledSetCannotBeWrittenBySubclasses(): void
+    {
+        // A subclass writing $disabled directly would bypass the hash state (query-cache key).
+        self::assertTrue((new \ReflectionProperty(SoftDeleteFilter::class, 'disabled'))->isPrivate());
+    }
 }

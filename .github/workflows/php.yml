@@ -14,13 +14,33 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    # The integration tests connect to host `db`; the runner reaches the service on localhost.
+    services:
+      db:
+        image: postgres:18
+        env:
+          POSTGRES_USER: saabcity
+          POSTGRES_PASSWORD: saabcity
+          POSTGRES_DB: doctrine_ext_audit_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U saabcity"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
     steps:
       - uses: actions/checkout@v7
+
+      - name: Resolve hostname db to the PostgreSQL service
+        run: echo "127.0.0.1 db" | sudo tee -a /etc/hosts
 
       - name: Setup PHP 8.5
         uses: shivammathur/setup-php@v2
         with:
           php-version: "8.5"
+          extensions: pdo_pgsql
           tools: composer:v2
           coverage: none
 

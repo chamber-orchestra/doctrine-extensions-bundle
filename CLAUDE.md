@@ -33,7 +33,7 @@ Each trait in `src/Entity/` has a corresponding interface in `src/Contracts/Enti
 
 ### Repository layer
 
-`EntityRepositoryTrait` provides `getOneBy()` (throws `NotFoundHttpException` if not found, supports both array criteria and `Criteria` objects) and `indexBy()` (returns array of IDs matching criteria). Two base classes consume it:
+`EntityRepositoryTrait` provides `getOneBy()` (throws `EntityNotFoundException` if not found, supports both array criteria and `Criteria` objects) and `indexBy()` (returns a list of selected field values and skips SQL for an empty IN list). Two base classes consume it:
 
 - **`ServiceEntityRepository`** — extends Doctrine bundle's `ServiceEntityRepository`, adds `$cacheable` parameter to `createQueryBuilder()`
 - **`EntityRepository`** — extends Doctrine ORM's `EntityRepository`, implements `ServiceEntityRepositoryInterface`

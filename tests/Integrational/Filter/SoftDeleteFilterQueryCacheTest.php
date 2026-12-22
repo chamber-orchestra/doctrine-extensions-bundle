@@ -139,6 +139,24 @@ final class SoftDeleteFilterQueryCacheTest extends TestCase
         self::assertSame(['live', 'gone'], $this->titles($em2));
     }
 
+    public function testRedundantTogglesKeepTheQueryCacheClean(): void
+    {
+        $filter = $this->filter($this->em);
+        $filters = $this->em->getFilters();
+        $hash = $filters->getHash();
+        $filter->enableForEntity(SoftArticle::class);
+        self::assertTrue($filters->isClean());
+        self::assertSame($hash, $filters->getHash());
+
+        $filter->disableForEntity(SoftArticle::class);
+        $disabled = $filters->getHash();
+        self::assertNotSame($hash, $disabled);
+        $filter->disableForEntity(SoftArticle::class);
+        self::assertTrue($filters->isClean());
+        self::assertSame($disabled, $filters->getHash());
+        self::assertSame(['live', 'gone'], $this->titles($this->em));
+    }
+
     public function testHashIsStableAcrossToggleCycles(): void
     {
         $f = $this->filter($this->em);

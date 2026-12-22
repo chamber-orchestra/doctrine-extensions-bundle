@@ -54,12 +54,25 @@ trait EntityRepositoryTrait
     {
         self::assertValidFieldName($field);
 
+        // An empty IN list makes the entire conjunction false. Validate the
+        // identifiers and directions even when no query will be executed.
+        $empty = false;
+        foreach ($criteria as $key => $value) {
+            self::assertValidFieldName($key);
+            $empty = $empty || [] === $value;
+        }
+        foreach ($orderBy as $key => $direction) {
+            self::assertValidFieldName($key);
+            self::assertValidOrderDirection($direction);
+        }
+        if ($empty) {
+            return [];
+        }
+
         $qb = $this->createQueryBuilder($alias = 'e');
         $qb->select($alias.'.'.$field);
 
         foreach ($criteria as $key => $value) {
-            self::assertValidFieldName($key);
-
             if (null === $value) {
                 $expr = $qb->expr()->isNull($alias.'.'.$key);
                 $qb->andWhere($expr);
@@ -75,8 +88,6 @@ trait EntityRepositoryTrait
         }
 
         foreach ($orderBy as $key => $value) {
-            self::assertValidFieldName($key);
-            self::assertValidOrderDirection($value);
             $qb->addOrderBy($alias.'.'.$key, $value);
         }
 
@@ -85,7 +96,7 @@ trait EntityRepositoryTrait
 
     private static function assertValidFieldName(string $field): void
     {
-        if (!\preg_match('/^[a-zA-Z_][a-zA-Z0-9_]*$/', $field)) {
+        if (!\preg_match('/^[a-zA-Z_][a-zA-Z0-9_]*$/D', $field)) {
             throw new \InvalidArgumentException(\sprintf('Invalid field name "%s".', $field));
         }
     }

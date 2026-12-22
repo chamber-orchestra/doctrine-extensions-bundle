@@ -156,6 +156,28 @@ final class EntityRepositoryTraitTest extends TestCase
         self::assertSame(1, $criteria->getMaxResults());
     }
 
+    public function testEmptyInSkipsQueryButStillValidatesOtherCriteriaAndOrder(): void
+    {
+        $repo = new class {
+            use EntityRepositoryTrait;
+
+            public function createQueryBuilder(string $alias): never
+            {
+                throw new \LogicException('An empty list cannot match a row.');
+            }
+        };
+
+        self::assertSame([], $repo->indexBy(['status' => null, 'id' => []], ['id' => 'DESC']));
+        foreach ([[['id' => [], 'name ' => 1], []], [['id' => []], ["id\n" => 'ASC']], [['id' => []], ['id' => 'wrong']]] as [$criteria, $order]) {
+            try {
+                $repo->indexBy($criteria, $order);
+                self::fail('Expected argument validation before returning the empty result.');
+            } catch (\InvalidArgumentException $exception) {
+                self::assertStringContainsString('Invalid', $exception->getMessage());
+            }
+        }
+    }
+
     public function testIndexByBuildsQueryAndReturnsIds(): void
     {
         $qb = new FakeQueryBuilder([

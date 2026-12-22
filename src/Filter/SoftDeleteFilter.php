@@ -49,6 +49,10 @@ class SoftDeleteFilter extends SQLFilter
     /** @param class-string $class */
     public function disableForEntity(string $class): void
     {
+        if (isset($this->disabled[$class])) {
+            return;
+        }
+
         $this->disabled[$class] = true;
         $this->syncState();
     }
@@ -56,6 +60,10 @@ class SoftDeleteFilter extends SQLFilter
     /** @param class-string $class */
     public function enableForEntity(string $class): void
     {
+        if (!isset($this->disabled[$class])) {
+            return;
+        }
+
         unset($this->disabled[$class]);
         $this->syncState();
     }

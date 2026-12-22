@@ -93,6 +93,10 @@ class ArticleRepository extends ServiceEntityRepository
 }
 ```
 
+An empty list in an `indexBy()` criterion (for example, `['id' => []]`) returns an empty list without running SQL. Field names and sort directions are still validated. An empty criteria array continues to select all matching rows.
+
+Repeated calls to enable or disable an already matching soft-delete filter state leave Doctrine’s query cache clean.
+
 ### Custom Decimal DBAL Type
 
 `DecimalType` overrides Doctrine's `DecimalType` to ensure `convertToPHPValue()` returns strings unchanged, converts integers and floats to strings, and preserves null. Booleans and other unsupported values now raise `ConversionException`. Callers using a boolean sentinel must handle it before hydration.

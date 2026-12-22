@@ -46,6 +46,15 @@ final class DecimalTypeTest extends TestCase
         self::assertNull($value);
     }
 
+    #[\PHPUnit\Framework\Attributes\TestWith([false])]
+    #[\PHPUnit\Framework\Attributes\TestWith([true])]
+    public function testDecimalTypeRejectsBooleans(bool $value): void
+    {
+        $this->expectException(ConversionException::class);
+        $this->expectExceptionMessage('bool');
+        (new DecimalType())->convertToPHPValue($value, new PostgreSQLPlatform());
+    }
+
     public function testDecimalTypeThrowsForNonScalarValue(): void
     {
         $type = new DecimalType();

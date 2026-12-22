@@ -78,7 +78,7 @@ final class SoftDeleteFilterQueryCacheTest extends TestCase
 
         $conn = DriverManager::getConnection([
             'driver' => 'pdo_pgsql',
-            'host' => 'db',
+            'host' => \getenv('DOCTRINE_EXT_TEST_DB_HOST') ?: 'db',
             'user' => 'saabcity',
             'password' => 'saabcity',
             'dbname' => 'doctrine_ext_audit_test',

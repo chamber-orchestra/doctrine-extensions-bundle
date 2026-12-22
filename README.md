@@ -95,7 +95,7 @@ class ArticleRepository extends ServiceEntityRepository
 
 ### Custom Decimal DBAL Type
 
-`DecimalType` overrides Doctrine's `DecimalType` to ensure `convertToPHPValue()` always returns `?string` with scalar type validation.
+`DecimalType` overrides Doctrine's `DecimalType` to ensure `convertToPHPValue()` returns strings unchanged, converts integers and floats to strings, and preserves null. Booleans and other unsupported values now raise `ConversionException`. Callers using a boolean sentinel must handle it before hydration.
 
 ### DQL Random Function (PostgreSQL)
 
@@ -115,6 +115,8 @@ $qb->select('a')->from(Article::class, 'a')->orderBy('random()');
 ```
 
 ## Testing
+
+The query-cache integration tests recreate the soft_article table in the dedicated doctrine_ext_audit_test database. Set DOCTRINE_EXT_TEST_DB_HOST to the test host or Unix socket directory when running outside the default db service.
 
 ```bash
 composer test

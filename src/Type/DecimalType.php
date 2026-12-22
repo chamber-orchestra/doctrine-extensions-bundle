@@ -22,7 +22,7 @@ class DecimalType extends \Doctrine\DBAL\Types\DecimalType
             return null;
         }
 
-        if (!\is_scalar($value)) {
+        if (!\is_string($value) && !\is_int($value) && !\is_float($value)) {
             throw ConversionException::conversionFailedInvalidType(\get_debug_type($value), 'decimal', ['string', 'int', 'float']);
         }
 

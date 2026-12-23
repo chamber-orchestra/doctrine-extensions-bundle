@@ -81,3 +81,7 @@ Services are autowired and autoconfigured via `src/Resources/config/services.php
 
 - Requires PHP ^8.5, Symfony 8.2 components (`framework-bundle`, `clock`, `uid`, `options-resolver`, `runtime`), Doctrine ORM 3, Doctrine Bundle 3.2
 - Part of the `chamber-orchestra` bundle ecosystem (sibling: `chamber-orchestra/metadata-bundle`)
+
+## Regression checks for 8.2.1
+
+Run `DecimalTypeTest` and `SoftDeleteFilterQueryCacheTest`. Configure `DOCTRINE_EXT_TEST_DB_HOST` for the dedicated PostgreSQL fixture. Verify the query cache across enable, disable and repeated calls in the same state.

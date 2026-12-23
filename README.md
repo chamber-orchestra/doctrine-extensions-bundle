@@ -12,6 +12,12 @@
 
 Lightweight Symfony bundle providing reusable Doctrine ORM extensions for PostgreSQL: entity traits with matching contract interfaces, a soft-delete SQL filter, extended repository base classes, a custom decimal DBAL type, and a `random()` DQL function.
 
+## 8.2.1 — Queries and type conversion
+
+Empty IN selections skip the database round trip. Reapplying the current soft-delete filter state avoids a redundant reset. Decimal hydration now rejects booleans, so pass a numeric value or decimal string.
+
+[Changes since v8.2.0](https://github.com/chamber-orchestra/doctrine-extensions-bundle/compare/v8.2.0...v8.2.1)
+
 ## Requirements
 
 - PHP ^8.5
